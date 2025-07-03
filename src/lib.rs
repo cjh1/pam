@@ -27,7 +27,6 @@ pub mod module;
 
 pub use crate::{
     conv::{Conversation, PasswordConv},
-    enums::*,
 };
 
 #[cfg(feature = "client")]

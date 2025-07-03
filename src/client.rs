@@ -42,17 +42,17 @@ pub struct Client<'a, C: conv::Conversation> {
 impl<'a> Client<'a, conv::PasswordConv> {
     /// Create a new `Client` with the given service name and a password-based conversation
     pub fn with_password(service: &str) -> PamResult<Client<'a, conv::PasswordConv>> {
-        Client::with_conversation(service, conv::PasswordConv::new())
+        Client::with_conversation(service, conv::PasswordConv::new(), None)
     }
 }
 
 impl<'a, C: conv::Conversation> Client<'a, C> {
     /// Create a new `Client` with the given service name and conversation handler
-    pub fn with_conversation(service: &str, conversation: C) -> PamResult<Client<'a, C>> {
+    pub fn with_conversation(service: &str, conversation: C, username: Option<&str>) -> PamResult<Client<'a, C>> {
         let mut conversation = Box::new(conversation);
         let conv = conv::into_pam_conv(&mut *conversation);
 
-        let handle = start(service, None, &conv)?;
+        let handle = start(service, username, &conv)?;
         Ok(Client {
             close_on_drop: true,
             handle,
